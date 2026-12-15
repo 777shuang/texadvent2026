@@ -1,0 +1,7 @@
+author: 777shuang
+contributes:
+  filters:
+  - callout.lua
+quarto-required: '>=1.11.0'
+title: Quarto_qiita
+version: 1.0.0
