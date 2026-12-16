@@ -6,7 +6,7 @@ def action(elem, doc):
     if isinstance(elem, Image):
         path = Path(elem.url)
         if path.suffix == ".tex":
-            path = tex_to_pdf(path, elem.attributes.get("engine", None))
+            path = tex_to_pdf(path, elem.attributes.get("engine", "latexmk -lualatex"))
         if path.suffix == ".pdf":
             img_path = pdf_to_img(
                 path,

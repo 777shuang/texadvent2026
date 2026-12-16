@@ -27,14 +27,9 @@ def pdf_to_img(input_path: Path, outdir: Path | None = None, page_num=1, dpi=300
         img.save(output_path)
     return output_path
 
-def tex_to_pdf(input_path: Path, engine: str|None = None):
+def tex_to_pdf(input_path: Path, engine: str):
     pdf_path = input_path.parent / f"{input_path.stem}.pdf"
-    output_path = None
-    if engine is None:
-        output_path = pdf_path.parent / f"{pdf_path.stem}.pdf"
-        engine = "latexmk -lualatex"
-    else:
-        output_path = pdf_path.parent / f"{pdf_path.stem}-{fast_hash_str(engine)}.pdf"
+    output_path = output_path = pdf_path.parent / f"{pdf_path.stem}-{fast_hash_str(engine)}.pdf"
 
     if not check_file_update(input_path, output_path):
         subprocess.run(
@@ -45,7 +40,6 @@ def tex_to_pdf(input_path: Path, engine: str|None = None):
             text=True,
             shell=True,
         )
-        if pdf_path != output_path:
-            shutil.copy2(pdf_path, output_path)
+        shutil.copy2(pdf_path, output_path)
 
     return output_path
