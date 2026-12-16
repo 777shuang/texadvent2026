@@ -45,6 +45,7 @@ def tex_to_pdf(input_path: Path, engine: str|None = None):
             text=True,
             shell=True,
         )
-        shutil.copy2(pdf_path, output_path)
+        if pdf_path != output_path:
+            shutil.copy2(pdf_path, output_path)
 
     return output_path
