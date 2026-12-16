@@ -1,0 +1,39 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{showengine}
+
+\usepackage[absolute,overlay]{textpos}
+\usepackage{xcolor}
+
+\newif\ifretex
+\directlua{
+    if status.retex_shell_in_process ~= nil then
+        tex.sprint(string.char(92) .. "retextrue")
+    else
+        tex.sprint(string.char(92) .. "retexfalse")
+    end
+}
+
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+\textblockorigin{0mm}{0mm}
+
+
+\NewDocumentCommand{\showengine}{s}{
+    \IfBooleanTF{#1}
+    {
+        \begin{textblock}{50}(5,5)
+            \showengine
+        \end{textblock}
+    }
+    {
+        \ifretex
+            \fcolorbox{orange}{orange!10}{
+                \textbf{retexで実行しています}
+            }
+        \else
+            \fcolorbox{blue}{blue!10}{
+                \textbf{Lua\LaTeX で実行しています}
+            }
+        \fi
+    }
+}

@@ -1,10 +1,10 @@
 ---
 title: "LuaLaTeXの上位互換？〜rust製LuaLaTeX「retex」を試す〜"
 tags:
-- LaTeX
-- LuaLaTeX
-- Rust
-- texadvent2026
+    - LaTeX
+    - LuaLaTeX
+    - Rust
+    - texadvent2026
 ---
 
 ::: {.callout-note}
@@ -16,9 +16,13 @@ tags:
 # はじめに
 
 皆さんご存じの通り，TeXは極めて「歴史の長い」ソフトウェアです。
-現代でもマトモな日本語組版を行おうとすると，品質や保守性を重視するならばLuaLaTeXが第一候補になる^[ [pLaTeX が本格的にやばいかもという話](https://acetaminophen.hatenablog.com/entry/2021/06/18/022108)を参照]でしょう。
+現代でもマトモな日本語組版を行おうとすると，品質や保守性を重視するならばLuaLaTeXが第一候補になる[^ptex]でしょう。
 
-しかしながら欠点もあります。LaTeX，とりわけLuaLaTeXは**コンパイルが遅い😵‍💫**のです。
+[^ptex]: [pLaTeXが本格的にやばいかもという話](https://acetaminophen.hatenablog.com/entry/2021/06/18/022108)を参照
+
+しかしながら欠点もあります。LaTeX，とりわけLuaLaTeXは**コンパイルが遅い😵‍💫**のです[^quarto]。
+
+[^quarto]: LaTeXが書きにくいという指摘はナシですよ。Quartoを使えばLaTeXのめんどい部分から目を背けられますから。
 
 そこで本稿では，LuaLaTeXをRustで再実装し，高速化を行うプロジェクト[**retex**](https://gitlab.com/severin-lemaignan/retex)について，どれくらい実用的なのかざっくり検証することにします。
 
@@ -26,6 +30,12 @@ tags:
 
 retexは**LLMによって**Rustで書き直されたエンジンです。
 LuaLaTeXとの互換性を謳っています。
+
+## 名称
+
+ReTeXではありません。retex(**全て小文字**)です⚠️
+
+ChatGPTは平気でReTeXと書いてきます。
 
 ## ベンチマーク
 
@@ -40,15 +50,124 @@ LuaLaTeXとの互換性を謳っています。
 
 ## パッケージはどう扱うの
 
-TeX Liveがインストールされている場合はそちらを用いるそうです。
-パッケージが不足している場合，もしくはTeX Liveがインストールされていない場合，自動でダウンロードされます。
+- TeX Liveがインストールされている場合
+
+->それを使う
+
+- パッケージが不足している場合
+- TeX Liveがインストールされていない場合
+
+-> **自動でダウンロード**
 
 Tectonicのようですね☺️
 
 # 本題: 実用性はどうなの
+
+::: {.callout-note}
+
+以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
+
+そのため以下のスタイルファイルを作成しています。
+
+```{.latex include="tex/showengine.sty"}
+```
+
+:::
 
 ## 日本語組版
 
 問題なくできます。
 
 公式のREADMEにも`luatexja`への対応が明記されています。
+
+## ゆきだるま⛄️
+
+皆さんご存じの通り、技術文書作成においてキホン的な要素といえばゆきだるま⛄️です^[[8日目の記事](https://qiita.com/zr_tex8r/items/b0e9bdf9881093a74f7d)を参照]。
+
+もしretexが雪だるまを出力できなければ，非本質ということになりますが...
+
+::: {.callout collapse="true" title="ソースコード"}
+
+**scsnowmanパッケージのマニュアルに付随するサンプルを改変しました**
+
+```{.latex include="tex/scsnowman-sample.tex"}
+```
+
+:::
+
+| LuaLaTeX                                        | retex                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| ![雪だるま(LuaLaTeX)](tex/scsnowman-sample.tex) | ![雪だるま(retex)](tex/scsnowman-sample.tex){engine="retex"} |
+
+合格だ...
+
+## フォント
+
+フォントも難なく読み込めます。
+
+::: {.callout-note title="ソースコード" collapse="true"}
+
+```{.latex include="tex/font.tex"}
+```
+
+:::
+
+| LuaLaTeX                  | retex                                  |
+| ------------------------- | -------------------------------------- |
+| ![LuaLaTeX](tex/font.tex) | ![retex](tex/font.tex){engine="retex"} |
+
+### 仲間がいる゙よ‼‼
+
+[9日目の記事](https://qiita.com/Yarakashi_Kikohshi/items/8b24f312c209b04ad633)
+でテーマになった「仲間がいる゙よ‼‼」もちゃんと表示できます。
+
+::: {.callout-note title="ソースコード" collapse="true"}
+
+[Typstであらゆる仮名に濁点を与えたい](https://qiita.com/zr_tex8r/items/1f8fc69ccab0150c061e#%E3%81%82%E3%81%A3%E3%81%A1%E3%81%AB%E3%82%82%E4%BB%B2%E9%96%93%E3%81%8C%E3%81%84%E3%82%8B%E3%82%99%E3%82%88%E3%81%AA%E8%A9%B1)
+から拝借しました。
+
+```{.latex include="tex/nakama.tex"}
+```
+
+:::
+
+| LuaLaTeX                    | retex                                    |
+| --------------------------- | ---------------------------------------- |
+| ![LuaLaTeX](tex/nakama.tex) | ![retex](tex/nakama.tex){engine="retex"} |
+
+## 索引
+
+索引を扱うのはやや面倒です。
+
+retexが内蔵しているのは`makeindex`であり，`upmendex`ではありません。
+
+`upmendex`を使うには，カレントディレクトリに`.latexmkrc`を作成し，次のように記述します。
+
+```{.perl include="tex/index-upmendex/.latexmkrc"}
+```
+
+:::{.callout-note}
+
+retexは`.latexmkrc`の読み込むことができ，
+
+- `$makeindex`
+- `$bibtex`
+- `$biber`
+
+に対応しています。
+
+:::
+
+実際に`upmendex`の有無で結果が変わります。
+
+| `.latexmkrc`なし                                             | `.latexmkrc`あり                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| ![`.latexmkrc`なし](tex/index.tex){page="3" engine="retex --no-latexmkrc"} | ![`.latexmkrc`なし](tex/index.tex){page="3" engine="retex"} |
+
+## texresと比較して
+
+# 終わりに
+
+retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実用的な段階にあるということがわかりました。
+
+それでもまだバグがあることが考えられるので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。

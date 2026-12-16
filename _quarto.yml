@@ -1,5 +1,12 @@
 project:
   title: "texadvent2026"
 
+lang: ja
 
-
+format:
+  gfm:
+    variant: +yaml_metadata_block
+    filters:
+      - quarto-include-pdf
+      - quarto_qiita
+      - include-code-files

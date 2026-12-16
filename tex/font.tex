@@ -1,0 +1,27 @@
+\documentclass{jlreq}
+
+\usepackage[ipa]{luatexja-preset}
+\usepackage{luatexja-fontspec}
+\usepackage{scsnowman}
+\usepackage{tabularray}
+\usepackage[active,tightpage]{preview}
+
+\usepackage{showengine}
+
+\NewDocumentCommand{\fonttest}{m O{#1}}{{\jfontspec{#1}\fontspec{#2}ABCあいう漢字⛄️}}
+
+\begin{document}
+	\begin{preview}
+		\hbox{\showengine}
+		\begin{tblr}{
+				colspec={l c},
+				hlines,
+				row{1}  = {font=\bfseries, bg=gray!15},
+			}
+			フォント名 & ABCあいう漢字\scsnowman[hat,muffler,snow] \\
+			JFドット東雲明朝 & \fonttest{JF-Dot-ShinonomeMin16.ttf} \\
+			源暎ちくご明朝v3 & \fonttest{GenEiChikugoMin3-R.ttf} \\
+			Cica & \fonttest{Cica}
+		\end{tblr}
+	\end{preview}
+\end{document}
