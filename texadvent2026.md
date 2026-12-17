@@ -78,9 +78,9 @@ Tectonicのようですね☺️
 
 以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
 
-- ![LuaLaTeX](tex/showengine-fbfa898f-1.png)
+- ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/fe901908421c6d70cd4e63746732bb1dc8781280/tex/showengine-fbfa898f-1.png)
 
-- ![retex](tex/showengine-97ae0d7d-1.png)
+- ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/fe901908421c6d70cd4e63746732bb1dc8781280/tex/showengine-97ae0d7d-1.png)
 
 これを実現するために以下のスタイルファイルを作成しています。
 LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026/tree/main/tex)に置いてあります。
@@ -469,6 +469,7 @@ The World Day of Snowman:
 retexが内蔵しているのは`makeindex`であり，`upmendex`ではありません。
 
 `upmendex`を使うには，カレントディレクトリに`.latexmkrc`を作成し，次のように記述します。
+※TeX Liveのインストールが必要です
 
 ``` perl
 $makeindex = 'upmendex %O -o %D %S';
