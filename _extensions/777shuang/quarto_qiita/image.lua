@@ -12,8 +12,8 @@ get_upstream = function()
 		return string.match(out, "^[^/]*")
 	end
 end
-local getRepo
-getRepo = function()
+local get_repo
+get_repo = function()
 	local remote = get_upstream()
 	local ok, out, err = pandoc.system.command("git", {
 		"remote",
@@ -36,11 +36,14 @@ getRepo = function()
 	end
 	return string.gsub(repo, "%.git$", "")
 end
-local get_branch
-get_branch = function()
+local get_latest_commit_hash
+get_latest_commit_hash = function(path)
 	local ok, out, err = pandoc.system.command("git", {
-		"branch",
-		"--show-current"
+		"log",
+		"-1",
+		"--format=%H",
+		"--",
+		path
 	})
 	if not out or string.match(out, "^%s*$") then
 		return ""
@@ -48,12 +51,12 @@ get_branch = function()
 		return string.match(out, "^%s*(.-)%s*$")
 	end
 end
-local repo = getRepo()
-local branch = get_branch()
+local repo = get_repo()
 Image = function(el)
 	el.attr = pandoc.Attr()
-	if repo ~= "" and branch ~= "" then
-		el.src = "https://raw.githubusercontent.com/" .. tostring(repo) .. "/" .. tostring(branch) .. "/" .. tostring(el.src)
+	local hash = get_latest_commit_hash(el.src)
+	if repo ~= "" and hash ~= "" then
+		el.src = "https://raw.githubusercontent.com/" .. tostring(repo) .. "/" .. tostring(hash) .. "/" .. tostring(el.src)
 	end
 	return el
 end
