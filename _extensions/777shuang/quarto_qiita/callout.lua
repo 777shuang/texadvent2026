@@ -41,9 +41,7 @@ Callout = function(el)
 					end
 				end
 				_tab_0[#_tab_0 + 1] = pandoc.RawBlock("html", _anon_func_0(el))
-				_tab_0[#_tab_0 + 1] = pandoc.RawBlock("html", "<summary>")
-				_tab_0[#_tab_0 + 1] = el.title
-				_tab_0[#_tab_0 + 1] = pandoc.RawBlock("html", "</summary>\n\n")
+				_tab_0[#_tab_0 + 1] = pandoc.RawBlock("html", "<summary>" .. tostring(pandoc.utils.stringify(el.title)) .. "</summary>\n\n")
 				before_blocks = _tab_0
 			end
 			local _tab_0 = {
