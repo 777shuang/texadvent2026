@@ -134,10 +134,7 @@ LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/
 
 <details open>
 
-<summary>
-
-ソースコード
-</summary>
+<summary>ソースコード</summary>
 &#10;
 
 ``` latex
@@ -181,10 +178,7 @@ LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/
 
 <details>
 
-<summary>
-
-ソースコード
-</summary>
+<summary>ソースコード</summary>
 &#10;
 
 **scsnowmanパッケージのマニュアルに付随するサンプルを改変しました**
@@ -369,10 +363,7 @@ The World Day of Snowman:
 
 <details>
 
-<summary>
-
-ソースコード
-</summary>
+<summary>ソースコード</summary>
 &#10;
 
 ``` latex
@@ -422,10 +413,7 @@ The World Day of Snowman:
 
 <details>
 
-<summary>
-
-ソースコード
-</summary>
+<summary>ソースコード</summary>
 &#10;
 
 [Typstであらゆる仮名に濁点を与えたい](https://qiita.com/zr_tex8r/items/1f8fc69ccab0150c061e#%E3%81%82%E3%81%A3%E3%81%A1%E3%81%AB%E3%82%82%E4%BB%B2%E9%96%93%E3%81%8C%E3%81%84%E3%82%8B%E3%82%99%E3%82%88%E3%81%AA%E8%A9%B1)
@@ -527,11 +515,12 @@ retexは`.latexmkrc`の読み込むことができ，
 
 # 終わりに
 
-retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実用的な段階にあるということがわかりました。
-(縦書きはコケたけど)
+retexは高速かつ，クオリティも本家LuaLaTeXに近く，(縦書きはコケたけど)かなり実用的な段階にあるということがわかりました。
+
+似たコンセプトのtexresと比較しても対応できる文書の数は多いのではないでしょうか。
 
 このように全部の文書をコンパイルできるわけではなさそうなので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
-特に体感の動作速度はかなり良かったです。
+特に体感の動作速度はかなり良かったので。
 
 ## 余談
 
