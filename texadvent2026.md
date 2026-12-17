@@ -162,9 +162,9 @@ Tectonicのようですね☺️
 
 :::
 
-| LuaLaTeX                             | retex                        |
-|--------------------------------------|------------------------------|
-| ![LuaLaTeX](tex/tate-fbfa898f-1.png) | コンパイルできなかった😢[^3] |
+| LuaLaTeX | retex |
+|----|----|
+| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/tate-fbfa898f-1.png) | コンパイルできなかった😢[^3] |
 
 アレレ??
 
@@ -356,7 +356,7 @@ The World Day of Snowman:
 
 | LuaLaTeX | retex |
 |----|----|
-| ![雪だるま(LuaLaTeX)](tex/scsnowman-sample-fbfa898f-1.png) | ![雪だるま(retex)](tex/scsnowman-sample-97ae0d7d-1.png) |
+| ![雪だるま(LuaLaTeX)](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/scsnowman-sample-fbfa898f-1.png) | ![雪だるま(retex)](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/scsnowman-sample-97ae0d7d-1.png) |
 
 合格だ…
 
@@ -408,9 +408,9 @@ The World Day of Snowman:
 
 :::
 
-| LuaLaTeX                             | retex                             |
-|--------------------------------------|-----------------------------------|
-| ![LuaLaTeX](tex/font-fbfa898f-1.png) | ![retex](tex/font-97ae0d7d-1.png) |
+| LuaLaTeX | retex |
+|----|----|
+| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/font-fbfa898f-1.png) | ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/font-97ae0d7d-1.png) |
 
 ### 仲間がいる゙よ‼‼
 
@@ -461,7 +461,7 @@ The World Day of Snowman:
 
 | LuaLaTeX | retex |
 |----|----|
-| ![LuaLaTeX](tex/nakama-fbfa898f-1.png) | ![retex](tex/nakama-97ae0d7d-1.png) |
+| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/nakama-fbfa898f-1.png) | ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/nakama-97ae0d7d-1.png) |
 
 ## 索引
 
@@ -491,7 +491,7 @@ retexは`.latexmkrc`の読み込むことができ，
 
 ``` latex
 
-\documentclass{ltjsarticle}
+\documentclass[b5paper,25pt]{ltjsarticle}
 
 \usepackage{makeidx}
 \makeindex
@@ -519,14 +519,14 @@ retexは`.latexmkrc`の読み込むことができ，
 
 | `makeindex`なし | `.latexmkrc`あり |
 |----|----|
-| ![`.latexmkrc`なし](tex/index-76d96ec6-3.png) | ![`.latexmkrc`なし](tex/index-97ae0d7d-3.png) |
+| ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/index-76d96ec6-3.png) | ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/index-97ae0d7d-3.png) |
 
 # 終わりに
 
 retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実用的な段階にあるということがわかりました。
 (縦書きはコケたけど)
 
-それでもまだバグがあることが考えられるので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
+このように全部の文書をコンパイルできるわけではなさそうなので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
 
 [^1]: [pLaTeXが本格的にやばいかもという話](https://acetaminophen.hatenablog.com/entry/2021/06/18/022108)を参照
 
