@@ -1,5 +1,6 @@
 \documentclass{ltjsarticle}
 \usepackage{showengine}
+\usepackage[active,tightpage]{preview}
 \usepackage{luatexja-fontspec}
 % LuaTeX=jaの既定和文フォントは"原ノ味"
 % \jChikugo で"源暎ちくご明朝v3"に切替
@@ -8,15 +9,17 @@
 \newjfontfamily\jHengana{NotoSerifHentaigana-VariableFont_wght.ttf}
 
 \begin{document}
-\showengine*
+\begin{preview}
+    \showengine
 
-\jChikugo
-仲間がいる゙よ‼‼
+    \jChikugo
+    仲間がいる゙よ‼‼
 
-\mcfamily % 原ノ味明朝
-オーカ゚ラス
+    \mcfamily % 原ノ味明朝
+    オーカ゚ラス
 
-ネㇷ゚クス Lua{\LaTeX} エエイワンケ ソモ キ ヤ？
+    ネㇷ゚クス Lua{\LaTeX} エエイワンケ ソモ キ ヤ？
 
-生{\jHengana 𛁛𛂦゙}% 変体仮名の部分だけフォントを変える
+    生{\jHengana 𛁛𛂦゙}% 変体仮名の部分だけフォントを変える
+\end{preview}
 \end{document}

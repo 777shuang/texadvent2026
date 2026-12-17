@@ -76,6 +76,7 @@ Tectonicのようですね☺️
 以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
 
 そのため以下のスタイルファイルを作成しています。
+ソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026)に置いてあります。
 
 ``` latex
 \NeedsTeXFormat{LaTeX2e}
@@ -388,19 +389,19 @@ The World Day of Snowman:
 \NewDocumentCommand{\fonttest}{m O{#1}}{{\jfontspec{#1}\fontspec{#2}ABCあいう漢字⛄️}}
 
 \begin{document}
-	\begin{preview}
-		\hbox{\showengine}
-		\begin{tblr}{
-				colspec={l c},
-				hlines,
-				row{1}  = {font=\bfseries, bg=gray!15},
-			}
-			フォント名 & ABCあいう漢字\scsnowman[hat,muffler,snow] \\
-			JFドット東雲明朝 & \fonttest{JF-Dot-ShinonomeMin16.ttf} \\
-			源暎ちくご明朝v3 & \fonttest{GenEiChikugoMin3-R.ttf} \\
-			Cica & \fonttest{Cica}
-		\end{tblr}
-	\end{preview}
+\begin{preview}
+	\hbox{\showengine}
+	\begin{tblr}{
+			colspec={l c},
+			hlines,
+			row{1}  = {font=\bfseries, bg=gray!15},
+		}
+		フォント名 & ABCあいう漢字\scsnowman[hat,muffler,snow] \\
+		JFドット東雲明朝 & \fonttest{JF-Dot-ShinonomeMin16.ttf} \\
+		源暎ちくご明朝v3 & \fonttest{GenEiChikugoMin3-R.ttf} \\
+		Cica & \fonttest{Cica}
+	\end{tblr}
+\end{preview}
 \end{document}
 ```
 
@@ -433,6 +434,7 @@ The World Day of Snowman:
 ``` latex
 \documentclass{ltjsarticle}
 \usepackage{showengine}
+\usepackage[active,tightpage]{preview}
 \usepackage{luatexja-fontspec}
 % LuaTeX=jaの既定和文フォントは"原ノ味"
 % \jChikugo で"源暎ちくご明朝v3"に切替
@@ -441,17 +443,19 @@ The World Day of Snowman:
 \newjfontfamily\jHengana{NotoSerifHentaigana-VariableFont_wght.ttf}
 
 \begin{document}
-\showengine*
+\begin{preview}
+    \showengine
 
-\jChikugo
-仲間がいる゙よ‼‼
+    \jChikugo
+    仲間がいる゙よ‼‼
 
-\mcfamily % 原ノ味明朝
-オーカ゚ラス
+    \mcfamily % 原ノ味明朝
+    オーカ゚ラス
 
-ネㇷ゚クス Lua{\LaTeX} エエイワンケ ソモ キ ヤ？
+    ネㇷ゚クス Lua{\LaTeX} エエイワンケ ソモ キ ヤ？
 
-生{\jHengana 𛁛𛂦゙}% 変体仮名の部分だけフォントを変える
+    生{\jHengana 𛁛𛂦゙}% 変体仮名の部分だけフォントを変える
+\end{preview}
 \end{document}
 ```
 
@@ -527,6 +531,12 @@ retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実�
 (縦書きはコケたけど)
 
 このように全部の文書をコンパイルできるわけではなさそうなので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
+特に体感の動作速度はかなり良かったです。
+
+## 余談
+
+本稿は実験的に全てQuartoで書いてみました。
+ソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026)に置いてあります。
 
 [^1]: [pLaTeXが本格的にやばいかもという話](https://acetaminophen.hatenablog.com/entry/2021/06/18/022108)を参照
 

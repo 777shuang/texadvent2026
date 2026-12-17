@@ -76,6 +76,7 @@ Tectonicのようですね☺️
 以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
 
 そのため以下のスタイルファイルを作成しています。
+ソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026)に置いてあります。
 
 ```{.latex include="tex/showengine.sty"}
 ```
@@ -200,3 +201,9 @@ retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実�
 (縦書きはコケたけど)
 
 このように全部の文書をコンパイルできるわけではなさそうなので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
+特に体感の動作速度はかなり良かったです。
+
+## 余談
+
+本稿は実験的に全てQuartoで書いてみました。
+ソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026)に置いてあります。
