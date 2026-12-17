@@ -78,7 +78,11 @@ Tectonicのようですね☺️
 
 以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
 
-そのため以下のスタイルファイルを作成しています。
+- ![LuaLaTeX](tex/showengine-fbfa898f-1.png)
+
+- ![retex](tex/showengine-97ae0d7d-1.png)
+
+これを実現するために以下のスタイルファイルを作成しています。
 LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026/tree/main/tex)に置いてあります。
 
 ``` latex

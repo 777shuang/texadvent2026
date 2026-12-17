@@ -78,7 +78,10 @@ Tectonicのようですね☺️
 
 以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
 
-そのため以下のスタイルファイルを作成しています。
+- ![LuaLaTeX](tex/showengine.tex)
+- ![retex](tex/showengine.tex){engine="retex"}
+
+これを実現するために以下のスタイルファイルを作成しています。
 LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026/tree/main/tex)に置いてあります。
 
 ```{.latex include="tex/showengine.sty"}
@@ -171,6 +174,7 @@ LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/
 retexが内蔵しているのは`makeindex`であり，`upmendex`ではありません。
 
 `upmendex`を使うには，カレントディレクトリに`.latexmkrc`を作成し，次のように記述します。
+※TeX Liveのインストールが必要です
 
 ```{.perl include="tex/.latexmkrc"}
 ```
