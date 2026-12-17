@@ -63,6 +63,14 @@ Tectonicのようですね☺️
 
 # 本題: 実用性はどうなの
 
+::: {.callout-warning}
+
+本稿では**retex 2.10.10**を使って検証しています。
+
+最新版では異なる可能性があります。
+
+:::
+
 ::: {.callout-note}
 
 以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
@@ -76,9 +84,26 @@ Tectonicのようですね☺️
 
 ## 日本語組版
 
-問題なくできます。
+できます。
 
 公式のREADMEにも`luatexja`への対応が明記されています。
+
+### 縦書きはできるの
+
+::: {.callout-note title="ソースコード" collapse="false"}
+```{.latex include="tex/tate.tex"}
+```
+:::
+
+| LuaLaTeX                  | retex                            |
+| ------------------------- | -------------------------------- |
+| ![LuaLaTeX](tex/tate.tex) | コンパイルできなかった😢[^tate] |
+
+[^tate]: どうやら`\onecolumn`がコケているようです。`error (Package luatexja): Incompatible direction list can't be unboxed`と出ます。
+
+アレレ??
+
+ちなみに，ltjtbookを使っても同様に無理でした。
 
 ## ゆきだるま⛄️
 
@@ -143,7 +168,7 @@ retexが内蔵しているのは`makeindex`であり，`upmendex`ではありま
 
 `upmendex`を使うには，カレントディレクトリに`.latexmkrc`を作成し，次のように記述します。
 
-```{.perl include="tex/index-upmendex/.latexmkrc"}
+```{.perl include="tex/.latexmkrc"}
 ```
 
 :::{.callout-note}
@@ -158,16 +183,20 @@ retexは`.latexmkrc`の読み込むことができ，
 
 :::
 
+では検証してみます。
+
+```{.latex include="tex/index.tex"}
+```
+
 実際に`upmendex`の有無で結果が変わります。
 
-| `.latexmkrc`なし                                             | `.latexmkrc`あり                                             |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `makeindex`なし                                                            | `.latexmkrc`あり                                            |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | ![`.latexmkrc`なし](tex/index.tex){page="3" engine="retex --no-latexmkrc"} | ![`.latexmkrc`なし](tex/index.tex){page="3" engine="retex"} |
-
-## texresと比較して
 
 # 終わりに
 
 retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実用的な段階にあるということがわかりました。
+(縦書きはコケたけど)
 
-それでもまだバグがあることが考えられるので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
+このように全部の文書をコンパイルできるわけではなさそうなので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。

@@ -63,6 +63,14 @@ Tectonicのようですね☺️
 
 # 本題: 実用性はどうなの
 
+:::note warn
+
+本稿では**retex 2.10.10**を使って検証しています。
+
+最新版では異なる可能性があります。
+
+:::
+
 :::note info
 
 以下では，LuaLaTeXとretexの組版の結果を比較するにあたり，紙面左上に使用したエンジンを表示します。
@@ -115,13 +123,56 @@ Tectonicのようですね☺️
 
 ## 日本語組版
 
-問題なくできます。
+できます。
 
 公式のREADMEにも`luatexja`への対応が明記されています。
 
+### 縦書きはできるの
+
+:::note info
+
+<details open>
+
+<summary>
+
+ソースコード
+</summary>
+&#10;
+
+``` latex
+\documentclass[tate]{jlreq}
+
+\usepackage{bxjalipsum}
+
+\usepackage{showengine}
+
+\title{縦書きのテスト}
+
+\begin{document}
+	
+	\maketitle
+	
+	\showengine
+	
+	\jalipsum[1-3]{wagahai}
+\end{document}
+```
+
+</details>
+
+:::
+
+| LuaLaTeX                             | retex                        |
+|--------------------------------------|------------------------------|
+| ![LuaLaTeX](tex/tate-fbfa898f-1.png) | コンパイルできなかった😢[^3] |
+
+アレレ??
+
+ちなみに，ltjtbookを使っても同様に無理でした。
+
 ## ゆきだるま⛄️
 
-皆さんご存じの通り、技術文書作成においてキホン的な要素といえばゆきだるま⛄️です[^3]。
+皆さんご存じの通り、技術文書作成においてキホン的な要素といえばゆきだるま⛄️です[^4]。
 
 もしretexが雪だるまを出力できなければ，非本質ということになりますが…
 
@@ -421,6 +472,7 @@ retexが内蔵しているのは`makeindex`であり，`upmendex`ではありま
 `upmendex`を使うには，カレントディレクトリに`.latexmkrc`を作成し，次のように記述します。
 
 ``` perl
+$makeindex = 'upmendex %O -o %D %S';
 ```
 
 :::note info
@@ -435,17 +487,44 @@ retexは`.latexmkrc`の読み込むことができ，
 
 :::
 
+では検証してみます。
+
+``` latex
+
+\documentclass{ltjsarticle}
+
+\usepackage{makeidx}
+\makeindex
+
+\usepackage{showengine}
+\usepackage{multicol}
+\AddToHook{env/multicols/begin}{\showengine*}
+
+\begin{document}
+
+索引のテスト
+
+あき\index{あき}
+
+\newpage
+
+アカ\index{アカ}
+
+\printindex
+
+\end{document}
+```
+
 実際に`upmendex`の有無で結果が変わります。
 
-| `.latexmkrc`なし | `.latexmkrc`あり |
+| `makeindex`なし | `.latexmkrc`あり |
 |----|----|
 | ![`.latexmkrc`なし](tex/index-76d96ec6-3.png) | ![`.latexmkrc`なし](tex/index-97ae0d7d-3.png) |
-
-## texresと比較して
 
 # 終わりに
 
 retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実用的な段階にあるということがわかりました。
+(縦書きはコケたけど)
 
 それでもまだバグがあることが考えられるので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
 
@@ -453,4 +532,6 @@ retexは高速かつ，クオリティも本家LuaLaTeXに近く，かなり実�
 
 [^2]: LaTeXが書きにくいという指摘はナシですよ。Quartoを使えばLaTeXのめんどい部分から目を背けられますから。
 
-[^3]: [8日目の記事](https://qiita.com/zr_tex8r/items/b0e9bdf9881093a74f7d)を参照
+[^3]: どうやら`\onecolumn`がコケているようです。`error (Package luatexja): Incompatible direction list can't be unboxed`と出ます。
+
+[^4]: [8日目の記事](https://qiita.com/zr_tex8r/items/b0e9bdf9881093a74f7d)を参照
