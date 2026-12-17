@@ -11,7 +11,9 @@ tags:
 :::note info
 
 [TeX ＆ LaTeX Advent Calendar
-2026](https://adventar.org/calendars/13419)の17日目の記事です。18日目はrice8yさんです。
+2026](https://adventar.org/calendars/13419)の17日目の記事です。
+16日目は清水 団さんの[Rust製TeX「texres」v0.7.10でLuaTeX-jaが使えるようになった：日本語の文書をもう一度確かめる](https://zenn.dev/dannchu/articles/texres-v0710-luatexja)でした。
+18日目はrice8yさんです。
 
 なお，本稿は全て人の手で書きました。
 
