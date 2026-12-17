@@ -12,7 +12,8 @@ tags:
 
 [TeX ＆ LaTeX Advent Calendar
 2026](https://adventar.org/calendars/13419)の17日目の記事です。
-16日目は清水 団さんの[Rust製TeX「texres」v0.7.10でLuaTeX-jaが使えるようになった：日本語の文書をもう一度確かめる](https://zenn.dev/dannchu/articles/texres-v0710-luatexja)でした。
+16日目は清水
+団さんの[Rust製TeX「texres」v0.7.10でLuaTeX-jaが使えるようになった：日本語の文書をもう一度確かめる](https://zenn.dev/dannchu/articles/texres-v0710-luatexja)でした。
 18日目はrice8yさんです。
 
 なお，本稿は全て人の手で書きました。
@@ -164,7 +165,7 @@ LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/
 
 | LuaLaTeX | retex |
 |----|----|
-| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/tate-fbfa898f-1.png) | コンパイルできなかった😢[^3] |
+| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/216d67927ebd344a3102d392602b9bd4d448eab5/tex/tate-fbfa898f-1.png) | コンパイルできなかった😢[^3] |
 
 アレレ??
 
@@ -353,7 +354,7 @@ The World Day of Snowman:
 
 | LuaLaTeX | retex |
 |----|----|
-| ![雪だるま(LuaLaTeX)](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/scsnowman-sample-fbfa898f-1.png) | ![雪だるま(retex)](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/scsnowman-sample-97ae0d7d-1.png) |
+| ![雪だるま(LuaLaTeX)](https://raw.githubusercontent.com/777shuang/texadvent2026/28d249554c700ae3b8ebf5b200bcf453472e52f0/tex/scsnowman-sample-fbfa898f-1.png) | ![雪だるま(retex)](https://raw.githubusercontent.com/777shuang/texadvent2026/28d249554c700ae3b8ebf5b200bcf453472e52f0/tex/scsnowman-sample-97ae0d7d-1.png) |
 
 合格だ…
 
@@ -404,7 +405,7 @@ The World Day of Snowman:
 
 | LuaLaTeX | retex |
 |----|----|
-| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/font-fbfa898f-1.png) | ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/font-97ae0d7d-1.png) |
+| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/28d249554c700ae3b8ebf5b200bcf453472e52f0/tex/font-fbfa898f-1.png) | ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/28d249554c700ae3b8ebf5b200bcf453472e52f0/tex/font-97ae0d7d-1.png) |
 
 ### 仲間がいる゙よ‼‼
 
@@ -455,7 +456,7 @@ The World Day of Snowman:
 
 | LuaLaTeX | retex |
 |----|----|
-| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/nakama-fbfa898f-1.png) | ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/nakama-97ae0d7d-1.png) |
+| ![LuaLaTeX](https://raw.githubusercontent.com/777shuang/texadvent2026/3b5b04d4fcf607655a47d14f51cc1d419ec80a71/tex/nakama-fbfa898f-1.png) | ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/3b5b04d4fcf607655a47d14f51cc1d419ec80a71/tex/nakama-97ae0d7d-1.png) |
 
 ## 索引
 
@@ -513,7 +514,7 @@ retexは`.latexmkrc`の読み込むことができ，
 
 | `makeindex`なし | `.latexmkrc`あり |
 |----|----|
-| ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/index-76d96ec6-3.png) | ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/main/tex/index-97ae0d7d-3.png) |
+| ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/d3041881a9b987cda9f87f9bb93c4be4c884bea2/tex/index-76d96ec6-3.png) | ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/d3041881a9b987cda9f87f9bb93c4be4c884bea2/tex/index-97ae0d7d-3.png) |
 
 # 終わりに
 
