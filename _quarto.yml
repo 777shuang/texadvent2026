@@ -6,6 +6,7 @@ lang: ja
 format:
   gfm:
     variant: +yaml_metadata_block
+    wrap: none
     filters:
       - quarto-include-pdf
       - quarto_qiita
