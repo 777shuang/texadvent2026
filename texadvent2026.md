@@ -10,11 +10,7 @@ tags:
 
 :::note info
 
-[TeX ＆ LaTeX Advent Calendar
-2026](https://adventar.org/calendars/13419)の17日目の記事です。
-16日目は清水
-団さんの[Rust製TeX「texres」v0.7.10でLuaTeX-jaが使えるようになった：日本語の文書をもう一度確かめる](https://zenn.dev/dannchu/articles/texres-v0710-luatexja)でした。
-18日目はrice8yさんです。
+[TeX ＆ LaTeX Advent Calendar 2026](https://adventar.org/calendars/13419)の17日目の記事です。 16日目は清水 団さんの[Rust製TeX「texres」v0.7.10でLuaTeX-jaが使えるようになった：日本語の文書をもう一度確かめる](https://zenn.dev/dannchu/articles/texres-v0710-luatexja)でした。 18日目はrice8yさんの[MusiXPSにおけるスラーの自動調整の仕組み](https://qiita.com/rice8y/items/f3f8e56b4f8e410d95b2)です。
 
 なお，本稿は全て人の手で書きました。
 
@@ -22,8 +18,7 @@ tags:
 
 # はじめに
 
-皆さんご存じの通り，TeXは極めて「歴史の長い」ソフトウェアです。
-現代でもマトモな日本語組版を行おうとすると，品質や保守性を重視するならばLuaLaTeXが第一候補になる[^1]でしょう。
+皆さんご存じの通り，TeXは極めて「歴史の長い」ソフトウェアです。 現代でもマトモな日本語組版を行おうとすると，品質や保守性を重視するならばLuaLaTeXが第一候補になる[^1]でしょう。
 
 しかしながら欠点もあります。LaTeX，とりわけLuaLaTeXは**コンパイルが遅い😵‍💫**のです[^2]。
 
@@ -31,8 +26,7 @@ tags:
 
 # retexの基本情報を整理
 
-retexは**LLMによって**Rustで書き直されたエンジンです。
-LuaLaTeXとの互換性を謳っています。
+retexは**LLMによって**Rustで書き直されたエンジンです。 LuaLaTeXとの互換性を謳っています。
 
 ## 名称
 
@@ -82,8 +76,7 @@ Tectonicのようですね☺️
 
 - ![retex](https://raw.githubusercontent.com/777shuang/texadvent2026/fe901908421c6d70cd4e63746732bb1dc8781280/tex/showengine-97ae0d7d-1.png)
 
-これを実現するために以下のスタイルファイルを作成しています。
-LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026/tree/main/tex)に置いてあります。
+これを実現するために以下のスタイルファイルを作成しています。 LaTeXのソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026/tree/main/tex)に置いてあります。
 
 ``` latex
 \NeedsTeXFormat{LaTeX2e}
@@ -413,8 +406,7 @@ The World Day of Snowman:
 
 ### 仲間がいる゙よ‼‼
 
-[9日目の記事](https://qiita.com/Yarakashi_Kikohshi/items/8b24f312c209b04ad633)
-でテーマになった「仲間がいる゙よ‼‼」もちゃんと表示できます。
+[9日目の記事](https://qiita.com/Yarakashi_Kikohshi/items/8b24f312c209b04ad633) でテーマになった「仲間がいる゙よ‼‼」もちゃんと表示できます。
 
 :::note info
 
@@ -423,8 +415,7 @@ The World Day of Snowman:
 <summary>ソースコード</summary>
 &#10;
 
-[Typstであらゆる仮名に濁点を与えたい](https://qiita.com/zr_tex8r/items/1f8fc69ccab0150c061e#%E3%81%82%E3%81%A3%E3%81%A1%E3%81%AB%E3%82%82%E4%BB%B2%E9%96%93%E3%81%8C%E3%81%84%E3%82%8B%E3%82%99%E3%82%88%E3%81%AA%E8%A9%B1)
-から拝借しました。
+[Typstであらゆる仮名に濁点を与えたい](https://qiita.com/zr_tex8r/items/1f8fc69ccab0150c061e#%E3%81%82%E3%81%A3%E3%81%A1%E3%81%AB%E3%82%82%E4%BB%B2%E9%96%93%E3%81%8C%E3%81%84%E3%82%8B%E3%82%99%E3%82%88%E3%81%AA%E8%A9%B1) から拝借しました。
 
 ``` latex
 \documentclass{ltjsarticle}
@@ -468,8 +459,7 @@ The World Day of Snowman:
 
 retexが内蔵しているのは`makeindex`であり，`upmendex`ではありません。
 
-`upmendex`を使うには，カレントディレクトリに`.latexmkrc`を作成し，次のように記述します。
-※TeX Liveのインストールが必要です
+`upmendex`を使うには，カレントディレクトリに`.latexmkrc`を作成し，次のように記述します。 ※TeX Liveのインストールが必要です
 
 ``` perl
 $makeindex = 'upmendex %O -o %D %S';
@@ -517,7 +507,7 @@ retexは`.latexmkrc`の読み込むことができ，
 
 実際に`upmendex`の有無で結果が変わります。
 
-| `makeindex`なし | `.latexmkrc`あり |
+| `.latexmkrc`なし(retex内蔵の`makeindex`使用) | `.latexmkrc`あり(`upmendex`使用) |
 |----|----|
 | ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/d3041881a9b987cda9f87f9bb93c4be4c884bea2/tex/index-76d96ec6-3.png) | ![`.latexmkrc`なし](https://raw.githubusercontent.com/777shuang/texadvent2026/d3041881a9b987cda9f87f9bb93c4be4c884bea2/tex/index-97ae0d7d-3.png) |
 
@@ -527,13 +517,11 @@ retexは高速かつ，クオリティも本家LuaLaTeXに近く，(縦書きは
 
 似たコンセプトのtexresと比較しても対応できる文書の数は多いのではないでしょうか。
 
-このように全部の文書をコンパイルできるわけではなさそうなので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。
-特に体感の動作速度はかなり良かったので。
+このように全部の文書をコンパイルできるわけではなさそうなので，普段LaTeXで文書を作成する際はプレビューにはretexを使い，最終的にPDFを書き出すときだけLuaLaTeXを使う，といった運用が良さそうです。 特に体感の動作速度はかなり良かったので。
 
 ## 余談
 
-本稿は実験的に全てQuartoで書いてみました。
-ソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026)に置いてあります。
+本稿は実験的に全てQuartoで書いてみました。 ソースコード一式は[777shuang/texadvent2026](https://github.com/777shuang/texadvent2026)に置いてあります。
 
 [^1]: [pLaTeXが本格的にやばいかもという話](https://acetaminophen.hatenablog.com/entry/2021/06/18/022108)を参照
 
